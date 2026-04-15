@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Marketing Gamer Elite</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* VIDEO FUNDO */
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* OVERLAY ESCURO */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: -1;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    font-size: 40px;
+    color: #00f7ff;
+    text-shadow: 0 0 15px #00f7ff;
+}
+
+/* NAV */
+nav {
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: #00f7ff;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+section {
+    padding: 50px;
+    text-align: center;
+}
+
+/* CARDS */
+.card {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 12px;
+    width: 300px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00f7ff;
+}
+
+/* BOTÃO */
+.btn {
+    background: #00f7ff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* COMENTÁRIOS */
+.comment {
+    background: rgba(255,255,255,0.1);
+    margin: 10px auto;
+    padding: 10px;
+    border-radius: 8px;
+    width: 60%;
+}
+
+/* INPUT */
+input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* LOGIN */
+.login {
+    margin-top: 20px;
+}
+
+/* FOOTER */
+footer {
+    padding: 20px;
+    text-align: center;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- VIDEO DE FUNDO -->
+<video class="video-bg" autoplay muted loop>
+    <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<header>
+    <h1>🚀 Marketing Gamer Elite</h1>
+    <p>Ganhe dinheiro com o mundo dos games</p>
+</header>
+
+<nav>
+    <a href="#produtos">Produtos</a>
+    <a href="#direcao">Como começar</a>
+    <a href="#comentarios">Comentários</a>
+</nav>
+
+<section id="produtos">
+    <h2>🔥 Produtos</h2>
+
+    <div class="card">
+        <h3>Curso Gamer</h3>
+        <p>Aprenda vender no TikTok e YouTube</p>
+        <button class="btn" onclick="comprar()">Comprar R$49</button>
+    </div>
+
+    <div class="card">
+        <h3>Kit Loja</h3>
+        <p>Site pronto + ideias de venda</p>
+        <button class="btn" onclick="comprar()">Comprar R$29</button>
+    </div>
+</section>
+
+<section id="direcao">
+    <h2>🧭 Como começar</h2>
+    <p>1. Crie conteúdo de jogos</p>
+    <p>2. Ganhe seguidores</p>
+    <p>3. Venda produtos gamers</p>
+    <p>4. Lucre todos os dias 💰</p>
+</section>
+
+<section>
+    <h2>⭐ Recomendações</h2>
+
+    <div class="comment">🔥 "Ganhei dinheiro em 1 semana!"</div>
+    <div class="comment">🎮 "Muito fácil de vender para gamers"</div>
+    <div class="comment">💰 "Vale muito a pena"</div>
+</section>
+
+<section id="comentarios">
+    <h2>💬 Comentários</h2>
+
+    <div id="lista"></div>
+
+    <input type="text" id="coment" placeholder="Escreva um comentário">
+    <button class="btn" onclick="comentar()">Enviar</button>
+</section>
+
+<section class="login">
+    <h2>🔐 Login</h2>
+    <input type="text" id="user" placeholder="Usuário">
+    <input type="password" id="pass" placeholder="Senha">
+    <button class="btn" onclick="login()">Entrar</button>
+    <p id="msg"></p>
+</section>
+
+<footer>
+    <p>© 2026 Marketing Gamer Elite</p>
+</footer>
+
+<script>
+function comprar() {
+    alert("Compra realizada 🚀");
+}
+
+function login() {
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+
+    if(u === "admin" && p === "123") {
+        document.getElementById("msg").innerHTML = "Login OK ✅";
+    } else {
+        document.getElementById("msg").innerHTML = "Erro ❌";
+    }
+}
+
+function comentar() {
+    let texto = document.getElementById("coment").value;
+    if(texto !== "") {
+        let div = document.createElement("div");
+        div.className = "comment";
+        div.innerText = texto;
+        document.getElementById("lista").appendChild(div);
+        document.getElementById("coment").value = "";
+    }
+}
+</script>
+
+</body>
+</html>
